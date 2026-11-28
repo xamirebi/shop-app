@@ -1,20 +1,18 @@
 "use client";
-
-import Image from "next/image";
+// import Image from "next/image";
 import Link from "next/link";
-
-export default function Error({ reset }: { reset: () => void }) {
+function ProductsError({ reset }: { reset: () => void }) {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center dark:bg-black">
+    <main className="flex min-h-[80vh] flex-col items-center justify-center px-6 text-center">
       <div className="mb-6 rounded-full p-5 text-4xl">
-        <Image
+        {/* <Image
           src="/hugeicons-no-internet.svg"
           alt="No internet"
           width={100}
           height={100}
           loading="eager"
           className="w-full object-contain"
-        />
+        /> */}
       </div>
 
       <h1 className="text-4xl font-extrabold text-slate-900 dark:text-white">
@@ -44,3 +42,5 @@ export default function Error({ reset }: { reset: () => void }) {
     </main>
   );
 }
+
+export default ProductsError;

@@ -15,7 +15,7 @@ async function Products() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-black">
+    <main className="min-h-screen bg-slate-200 dark:bg-black">
       <div className="container mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
           {products.map((item) => (

@@ -40,11 +40,11 @@ function Home() {
             </Link> */}
           </div>
 
-          <ol className="flex flex-wrap gap-6 pt-5 text-sm text-slate-600 justify-center sm:justify-start dark:text-white">
+          <ul className="flex flex-wrap list-disc pl-5 gap-15 pt-5 text-sm text-slate-600 justify-center sm:justify-start dark:text-white">
             <li>Fast Delivery</li>
             <li>Secure Payment</li>
             <li>Easy Returns</li>
-          </ol>
+          </ul>
         </div>
 
         <div className="relative flex items-center justify-center">

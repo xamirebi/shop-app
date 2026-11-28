@@ -1,16 +1,23 @@
 export interface Rating {
-  rate: number
-  count: number
+  rate: number;
+  count: number;
 }
 
 export interface IProduct {
-  id: number
-  title: string
-  price: number
-  description: string
-  category: string
-  image: string
-  rating: Rating
+  id: number;
+  title: string;
+  price: number;
+  description: string;
+  category: string;
+  image: string;
+  rating: Rating;
 }
-
-export type Root = IProduct[]
+export interface ISingleProduct {
+  id: number;
+  title: string;
+  price: number;
+  description: string;
+  category: string;
+  image: string;
+  rating: Rating;
+}
