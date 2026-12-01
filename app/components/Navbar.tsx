@@ -1,8 +1,10 @@
 "use client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { useAuth } from "./AuthProvider";
 function Navbar() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
   const links = [
     { href: "/", label: "Home" },
     { href: "/products", label: "Products" },
@@ -41,6 +43,28 @@ function Navbar() {
                 </Link>
               );
             })}
+            <div className="ml-1 pl-4 border-l border-gray-300 dark:border-gray-700 flex items-center gap-3">
+              {user ? (
+                <>
+                  <span className="text-sm font-semibold dark:text-white">
+                    Hi, {user.name}
+                  </span>
+                  <button
+                    onClick={logout}
+                    className="text-sm text-red-500 transition-transform hover:scale-105"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  className="text-sm font-semibold text-blue-600 transition-transform hover:scale-105"
+                >
+                  Login
+                </Link>
+              )}
+            </div>
           </nav>
         </div>
       </div>

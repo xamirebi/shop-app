@@ -1,6 +1,6 @@
-import React from 'react'
+// import axios from 'axios'
 
-function Cart() {
+async function Cart() {
   return (
     <div>cart</div>
   )
