@@ -2,6 +2,8 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "./AuthProvider";
+import { useTheme } from "next-themes";
+import { FaMoon, FaSun } from "react-icons/fa";
 function Navbar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
@@ -10,7 +12,7 @@ function Navbar() {
     { href: "/products", label: "Products" },
     { href: "/cart", label: "Cart" },
   ];
-
+  const { theme, setTheme } = useTheme();
   return (
     <div className="bg-white/70 backdrop-blur dark:bg-black/70 border-b border-gray-300 dark:border-transparent shadow-md sticky top-0 z-50">
       <div className="container mx-auto">
@@ -33,7 +35,7 @@ function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-2 text-black dark:text-[#E1E1E1] transition-transform hover:scale-105 ${
+                  className={`hidden sm:block px-2 pt-1 text-black dark:text-[#E1E1E1] transition-transform hover:scale-105 ${
                     isActive
                       ? "text-blue-600 dark:text-blue-400 font-semibold"
                       : ""
@@ -43,15 +45,15 @@ function Navbar() {
                 </Link>
               );
             })}
-            <div className="ml-1 pl-4 border-l border-gray-300 dark:border-gray-700 flex items-center gap-3">
+            <div className="ml-1 pl-4 sm:border-l  border-gray-300 dark:border-gray-700 flex items-center gap-3">
               {user ? (
                 <>
-                  <span className="text-sm font-semibold dark:text-white">
+                  <span className="font-semibold dark:text-white">
                     Hi, {user.name}
                   </span>
                   <button
                     onClick={logout}
-                    className="text-sm text-red-500 transition-transform hover:scale-105"
+                    className="text-red-500 transition-transform hover:scale-105"
                   >
                     Logout
                   </button>
@@ -64,6 +66,18 @@ function Navbar() {
                   Login
                 </Link>
               )}
+              <div>
+                <button
+                  onClick={() =>
+                    setTheme(theme === "dark" ? "light" : "dark")
+                  }
+                  aria-label="Toggle theme"
+                  className="relative flex h-8 w-8 items-center justify-center rounded-full transition-transform hover:scale-110"
+                >
+                  <FaSun className="absolute h-5 w-5 rotate-0 scale-100 transition-transform duration-300 dark:-rotate-90 dark:scale-0" />
+                  <FaMoon className="absolute h-5 w-5 rotate-90 scale-0 transition-transform duration-300 dark:rotate-0 dark:scale-100" />
+                </button>
+              </div>
             </div>
           </nav>
         </div>
