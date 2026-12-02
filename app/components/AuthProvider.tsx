@@ -44,7 +44,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!res.ok) return data.message ?? "Login failed";
 
       setUser(data);
-      router.push("/dashboard");
+      router.push("/");
       router.refresh();
       return null;
     },
@@ -60,7 +60,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const data = await res.json();
       if (!res.ok) return data.message ?? "Sign up failed";
       setUser(data);
-      router.push("/dashboard");
+      router.push("/");
       router.refresh();
       return null;
     },
