@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../components/AuthProvider";
 import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function LoginPage() {
   const { user, loading: authLoading, login } = useAuth();
@@ -98,10 +99,19 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+          className="w-full rounded-xl mt-3 bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
         >
+          {loading && (
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+          )}
           {loading ? "Signing in…" : "Sign in"}
         </button>
+        <p className="text-sm text-center text-gray-500 dark:text-gray-400">
+          New here?{" "}
+          <Link href="/register" className="text-blue-600 hover:underline">
+            Register
+          </Link>
+        </p>
       </form>
     </main>
   );

@@ -15,6 +15,7 @@ type AuthContextValue = {
   loading: boolean;
   login: (username: string, password: string) => Promise<string | null>;
   logout: () => Promise<void>;
+  register: (username: string, password: string, name: string) => Promise<string | null>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -49,7 +50,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     [router],
   );
-
+  const register = useCallback(
+    async (username: string, password: string, name: string) => {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password, name }),
+      });
+      const data = await res.json();
+      if (!res.ok) return data.message ?? "Sign up failed";
+      setUser(data);
+      router.push("/dashboard");
+      router.refresh();
+      return null;
+    },
+    [router],
+  );
   const logout = useCallback(async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     setUser(null);
@@ -58,7 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, register }}>
       {children}
     </AuthContext.Provider>
   );

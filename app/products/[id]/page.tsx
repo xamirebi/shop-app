@@ -1,7 +1,8 @@
 import { getProduct } from "@/api/products/endpoints";
 import { ISingleProduct } from "@/api/products/types";
 import Image from "next/image";
-import Link from "next/link";
+// import Link from "next/link";
+export const instant = false
 async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let product: ISingleProduct | null = null;
@@ -13,7 +14,6 @@ async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
       error instanceof Error ? error.message : "Failed to get the product",
     );
   }
-  console.log(product);
 
   return (
     <main>
