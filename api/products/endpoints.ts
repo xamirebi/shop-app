@@ -1,7 +1,7 @@
 import axios from "axios";
-import { ISingleProduct } from "./types";
+import { IProduct, ISingleProduct } from "./types";
 const api = "https://fakestoreapi.com";
-export async function getProducts() {
+export async function getProducts(): Promise<IProduct[]> {
   "use cache";
   const { data } = await axios.get(`${api}/products`);
   return data;

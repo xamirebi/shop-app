@@ -14,7 +14,7 @@ function Navbar() {
   ];
   const { theme, setTheme } = useTheme();
   return (
-    <div className="bg-white/70 backdrop-blur dark:bg-black/70 border-b border-gray-300 dark:border-transparent shadow-md sticky top-0 z-50">
+    <div className="bg-white/70 backdrop-blur transition-all dark:bg-black/70 border-b border-gray-300 dark:border-transparent shadow-md sticky top-0 z-50">
       <div className="container mx-auto">
         <div className="flex items-center justify-between py-2">
           <Link href="/">
@@ -72,7 +72,7 @@ function Navbar() {
                     setTheme(theme === "dark" ? "light" : "dark")
                   }
                   aria-label="Toggle theme"
-                  className="relative flex h-8 w-8 items-center justify-center rounded-full transition-transform hover:scale-110"
+                  className="relative flex h-8 w-8 items-center justify-center rounded-full transition-transform hover:scale-95"
                 >
                   <FaSun className="absolute h-5 w-5 rotate-0 scale-100 transition-transform duration-300 dark:-rotate-90 dark:scale-0" />
                   <FaMoon className="absolute h-5 w-5 rotate-90 scale-0 transition-transform duration-300 dark:rotate-0 dark:scale-100" />

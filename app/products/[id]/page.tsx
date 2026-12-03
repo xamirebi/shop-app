@@ -22,7 +22,6 @@ async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   return (
     <main>
       <section className="flex flex-col md:grid md:grid-cols-2 mx-auto max-w-7xl items-center gap-8 px-6 py-20">
-        {/* LEFT COLUMN */}
         <div className="w-full space-y-7 order-2 md:order-1">
           <span className="inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-600 dark:bg-blue-600 dark:text-white">
             Category: {product.category}
