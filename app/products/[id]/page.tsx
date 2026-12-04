@@ -1,5 +1,6 @@
 import { getProduct } from "@/api/products/endpoints";
 import { ISingleProduct } from "@/api/products/types";
+import AddToCartButton from "@/app/components/AddToCart";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -66,9 +67,7 @@ async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
           </div>
 
           <div className="flex flex-wrap">
-            <button className="rounded-xl bg-blue-600 px-7 py-4 font-semibold text-white transition-colors duration-300 hover:bg-blue-700">
-              <strong>Add to Cart</strong>
-            </button>
+            <AddToCartButton productId={product.id}/>
           </div>
         </div>
 

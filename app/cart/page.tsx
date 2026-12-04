@@ -1,9 +1,8 @@
-// import axios from 'axios'
-
 async function Cart() {
-  return (
-    <div>cart</div>
-  )
+  fetch("https://sandbox.mockerito.com/ecommerce/api/products")
+    .then((response) => response.json())
+    .then((data) => console.log(data));
+  return <></>;
 }
 
-export default Cart
+export default Cart;

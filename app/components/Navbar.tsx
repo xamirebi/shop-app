@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAuth } from "./AuthProvider";
 import { useTheme } from "next-themes";
 import { FaMoon, FaSun } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
 function Navbar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
@@ -13,6 +14,24 @@ function Navbar() {
     { href: "/cart", label: "Cart" },
   ];
   const { theme, setTheme } = useTheme();
+  const [open, setOpen] = useState<boolean>(false);
+  const wrapperRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const handleclickoutside = (e: MouseEvent) => {
+      if (
+        open &&
+        wrapperRef.current &&
+        sidebarRef.current &&
+        !sidebarRef.current.contains(e.target as Node) &&
+        !wrapperRef.current.contains(e.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleclickoutside);
+    return () => document.removeEventListener("mousedown", handleclickoutside);
+  }, [open]);
   return (
     <div className="bg-white/70 backdrop-blur transition-all dark:bg-black/70 border-b border-gray-300 dark:border-transparent shadow-md sticky top-0 z-50">
       <div className="container mx-auto">
@@ -66,17 +85,41 @@ function Navbar() {
                   Login
                 </Link>
               )}
-              <div>
+              <div className="flex items-center justify-center">
                 <button
-                  onClick={() =>
-                    setTheme(theme === "dark" ? "light" : "dark")
-                  }
+                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                   aria-label="Toggle theme"
                   className="relative flex h-8 w-8 items-center justify-center rounded-full transition-transform hover:scale-95"
                 >
                   <FaSun className="absolute h-5 w-5 rotate-0 scale-100 transition-transform duration-300 dark:-rotate-90 dark:scale-0" />
                   <FaMoon className="absolute h-5 w-5 rotate-90 scale-0 transition-transform duration-300 dark:rotate-0 dark:scale-100" />
                 </button>
+                <button
+                  ref={wrapperRef}
+                  onClick={() => setOpen((prev) => !prev)}
+                  aria-label="Side Bar"
+                  className={`h-8 w-8 mr-2 text-xl sm:hidden transition-all duration-300 ${open ? "rotate-x-180" : "rotate-y-180"}`}
+                >
+                  {open ? "✕" : "☰"}
+                </button>
+
+                <aside
+                  ref={sidebarRef}
+                  className={`fixed top-0 left-0 z-60 h-screen w-64 transition-all duration-300 ease-in-out bg-blue-600 dark:bg-gray-900 p-4 text-white
+          ${open ? "translate-x-0" : "-translate-x-full"}`}
+                >
+                  <nav className="flex flex-col p-4 gap-7">
+                    {links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="text-[#E1E1E1] transition-transform hover:scale-105"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </nav>
+                </aside>
               </div>
             </div>
           </nav>

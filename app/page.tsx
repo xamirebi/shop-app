@@ -31,13 +31,6 @@ function Home() {
             >
               <strong>Shop Now →</strong>
             </Link>
-
-            {/* <Link
-              href="/products"
-              className="rounded-xl border border-slate-200 bg-white px-7 py-4 font-semibold text-slate-800 transition-colors duration-300 hover:bg-slate-100"
-            >
-              Browse Categories
-            </Link> */}
           </div>
 
           <ul className="flex flex-wrap list-disc pl-5 gap-15 pt-5 text-sm text-slate-600 justify-center sm:justify-start dark:text-white">
