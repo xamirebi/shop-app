@@ -105,7 +105,7 @@ function Navbar() {
 
                 <aside
                   ref={sidebarRef}
-                  className={`fixed top-0 left-0 z-60 h-screen w-64 transition-all duration-300 ease-in-out bg-blue-600 dark:bg-gray-900 p-4 text-white
+                  className={`fixed top-0 sm:hidden left-0 z-60 h-screen w-56 transition-all duration-300 ease-in-out bg-blue-600 dark:bg-gray-900 p-4 text-white
           ${open ? "translate-x-0" : "-translate-x-full"}`}
                 >
                   <nav className="flex flex-col p-4 gap-7">

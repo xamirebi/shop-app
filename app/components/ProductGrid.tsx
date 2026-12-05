@@ -1,12 +1,15 @@
-import { IProduct } from "@/api/products/types";
 import Image from "next/image";
 import Link from "next/link";
+import SearchProduct from "./Searchinput";
+import { IProduct } from "@/api/products/types";
 
-function ProductGrid({ products }: { products: IProduct[] }) {
+async function ProductGrid({ filteredProdcuts }: { filteredProdcuts: IProduct[]}) {
+  
   return (
     <div className="container mx-auto">
+      <SearchProduct />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
-        {products.map((item) => (
+        {filteredProdcuts.map((item) => (
           <div
             key={item.id}
             className="group flex flex-col my-5 overflow-hidden shadow-md rounded-2xl bg-white dark:bg-[#121212] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
