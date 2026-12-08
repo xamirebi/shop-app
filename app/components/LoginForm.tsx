@@ -31,7 +31,7 @@ function LoginForm() {
     <main className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-[#121212] px-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md space-y-4 rounded-2xl bg-white dark:bg-[#1a1a1a] p-7 shadow-md"
+        className="w-full animate-fade-up max-w-md space-y-4 rounded-2xl bg-white dark:bg-[#1a1a1a] p-7 shadow-md"
       >
         <h1 className="text-2xl font-bold text-gray-900 dark:text-[#E1E1E1]">
           Sign in to NOVA

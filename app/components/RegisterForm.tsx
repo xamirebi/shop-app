@@ -35,7 +35,7 @@ function RegisterForm() {
     if (err) setError(err);
   }
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-[#121212] px-4">
+    <main className="flex min-h-screen animate-fade-up items-center justify-center bg-slate-50 dark:bg-[#121212] px-4">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-md space-y-4 rounded-2xl bg-white dark:bg-[#1a1a1a] p-8 shadow-md"

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 function Home() {
   return (
-    <main>
+    <main className="animate-fade-up">
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2">
         <div className="space-y-7">
           <span className="inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-600 dark:bg-blue-600 dark:text-white">
